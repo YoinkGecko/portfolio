@@ -321,7 +321,7 @@ const SystemState = {
 };
 
 const WALLPAPER_URL = 'https://res.cloudinary.com/db1tiugho/image/upload/f_avif,q_70,w_1200/windows_jlalyc.jpg';
-const PROFILE_PIC_URL = 'https://ui-avatars.com/api/?name=Kartikeya+Sharma&background=0078d4&color=fff&bold=true';
+const PROFILE_PIC_URL = 'img/kartikeya.jpeg';
 let appWarmupScheduled = false;
 
 // Preload and manage wallpaper caching
@@ -353,38 +353,9 @@ function initializeWallpaper() {
     }
 }
 
-// Preload and manage profile picture caching for start menu
 function initializeProfilePic() {
-    // Also save in localStorage so iframes like resume.html can easily access it
-    let cachedProfile = null;
-    try {
-        cachedProfile = localStorage.getItem('win7_profile');
-    } catch (e) { }
-    
-    const setProfileSrc = (src) => {
-        const startMenuAvatar = document.querySelector('.user-avatar');
-        if (startMenuAvatar) startMenuAvatar.src = src;
-    };
-
-    if (cachedProfile) {
-        setProfileSrc(cachedProfile);
-    } else {
-        fetch(PROFILE_PIC_URL)
-            .then(response => response.blob())
-            .then(blob => {
-                const reader = new FileReader();
-                reader.onloadend = () => {
-                    const base64data = reader.result;
-                    try { localStorage.setItem('win7_profile', base64data); } catch(e) {}
-                    setProfileSrc(base64data);
-                }
-                reader.readAsDataURL(blob);
-            })
-            .catch(err => {
-                console.error("Failed to fetch profile pic:", err);
-                setProfileSrc(PROFILE_PIC_URL);
-            });
-    }
+    const startMenuAvatar = document.querySelector('.user-avatar');
+    if (startMenuAvatar) startMenuAvatar.src = PROFILE_PIC_URL;
 }
 
 function warmHostedAppCache() {

@@ -19,6 +19,7 @@
         .avatar {
             width: 100px;
             height: 100px;
+            object-fit: cover;
             border-radius: 5px;
             border: 3px solid #eee;
         }
@@ -48,25 +49,17 @@
             margin-bottom: 10px;
         }
     </style>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230078d4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' font-family='Arial' font-weight='700' fill='white'%3EKS%3C/text%3E%3C/svg%3E"/>
+    <link rel="icon" type="image/jpeg" href="img/kartikeya.jpeg"/>
 </head>
 <body>
     <div class="container">
         <div class="header">
             <div>
-                <img src="https://ui-avatars.com/api/?name=Kartikeya+Sharma&background=0078d4&color=fff&bold=true" id="resume-avatar" alt="Kartikeya Sharma" class="avatar">
+                <img src="img/kartikeya.jpeg" id="resume-avatar" alt="Kartikeya Sharma" class="avatar">
                 <h1 style="margin-bottom: 5px;">Kartikeya Sharma</h1>
                 <p style="margin: 0; color: #666; font-weight: bold;">Backend and AI Engineer</p>
             </div>
         </div>
-
-        <script>
-            // Immediately attempt to use cached base64 from system.js to prevent loader flash
-            const cachedProfile = localStorage.getItem('win7_profile');
-            if (cachedProfile) {
-                document.getElementById('resume-avatar').src = cachedProfile;
-            }
-        </script>
 
         <div class="section">
             <h2>About Me</h2>
