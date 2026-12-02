@@ -417,6 +417,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const restartAudio = document.getElementById('audio-restart');
     const loginBtn = document.getElementById('btn-login');
     const loginNameEl = document.getElementById('login-selected-user');
+    const loginProfileEl = document.querySelector('.login-profile-w11');
     const loginUserItems = Array.from(document.querySelectorAll('.login-bottom-left .w11-user-list-item'));
     const loginActionToast = document.getElementById('login-action-toast');
     const accessibilityToggleBtn = document.querySelector('.lock-icon-btn[data-action="accessibility"]');
@@ -524,6 +525,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (loginNameEl) {
             loginNameEl.textContent = targetItem.dataset.user || targetItem.innerText.trim();
+        }
+        if (loginProfileEl) {
+            loginProfileEl.classList.toggle('has-photo', targetItem.dataset.user === 'Kartikeya Sharma');
         }
     };
 
