@@ -195,11 +195,13 @@
             line-height: 1.5;
         }
 
-        .demo-video {
+        .demo-player {
             display: block;
             width: 100%;
+            aspect-ratio: 16 / 9;
             max-height: min(66vh, 620px);
             background: #000;
+            border: 0;
         }
 
         @media (max-width: 720px) {
@@ -256,11 +258,12 @@
             The backend server's free-plan deployment has ended, so the live service is no longer available.
             Watch this recording to see the scheduler working.
         </p>
-        <video class="demo-video" controls playsinline preload="metadata">
-            <source src="public/demo/dis_job_sch_demo.mp4" type="video/mp4">
-            <source src="public/demo/dis_job_sch_demo.mov" type="video/quicktime">
-            Your browser can't play this video format. <a href="public/demo/dis_job_sch_demo.mp4" download>Download the demo video</a>.
-        </video>
+        <iframe class="demo-player" title="Distributed Job Scheduler demo video"
+            src="about:blank"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </dialog>
 
     <script>
@@ -280,7 +283,7 @@
                 desc: "Fault-tolerant asynchronous scheduler processing 10,000+ jobs with consumer groups, acknowledgements, reassignment, and 99.9% simulated completion.",
                 github: "https://github.com/YoinkGecko/distributed-job-scheduler",
                 live: "",
-                demoVideo: "public/demo/dis_job_sch_demo.mov"
+                demoVideo: "https://drive.google.com/file/d/1Wo9V4rN_ESPVuiqvKJ4Ht74SAbFi9KFH/preview"
             },
             {
                 name: "Goal Management Workflow",
@@ -416,11 +419,12 @@
 
                 ${proj.demoVideo ? `
                 <div class="project-demo">
-                    <button type="button" class="demo-watch-button" data-open-demo>
+                    <button type="button" class="demo-watch-button" data-open-demo data-demo-src="${proj.demoVideo}">
                         <span aria-hidden="true">▶</span>
                         Demo video is here
                     </button>
                     <button type="button" class="demo-info-button" data-open-demo
+                        data-demo-src="${proj.demoVideo}"
                         aria-label="Why is there a demo video?"
                         title="The backend server's free-plan deployment has ended. Watch the demo video to see it working.">i</button>
                 </div>
@@ -433,10 +437,13 @@
         });
 
         const demoDialog = document.getElementById("demo-dialog");
-        const demoVideo = demoDialog.querySelector("video");
+        const demoPlayer = demoDialog.querySelector(".demo-player");
 
         document.querySelectorAll("[data-open-demo]").forEach((button) => {
-            button.addEventListener("click", () => demoDialog.showModal());
+            button.addEventListener("click", () => {
+                demoPlayer.src = button.dataset.demoSrc;
+                demoDialog.showModal();
+            });
         });
 
         demoDialog.querySelector(".demo-dialog-close").addEventListener("click", () => {
@@ -448,8 +455,7 @@
         });
 
         demoDialog.addEventListener("close", () => {
-            demoVideo.pause();
-            demoVideo.currentTime = 0;
+            demoPlayer.src = "about:blank";
         });
 
         // ── Source Code Inspect Block js code ────────
